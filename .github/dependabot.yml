@@ -11,6 +11,10 @@ updates:
     directory: "/"
     schedule:
       interval: "monthly"
+    groups:
+      phpstan:
+        patterns:
+          - "phpstan/*"
     ignore:
       - dependency-name: "phpunit/phpunit"
         update-types: ["version-update:semver-major"]
