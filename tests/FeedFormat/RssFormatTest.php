@@ -38,7 +38,13 @@ class RssFormatTest extends AbstractTestCase
      */
     public function testBuild(): void
     {
-        $format = new RssFormat($this->data, false, false, $this->config);
+        $format = new RssFormat(
+            $this->data,
+            false,
+            false,
+            false,
+            $this->config
+        );
         $format->build();
 
         $this->assertXmlStringEqualsXmlFile(
@@ -52,7 +58,13 @@ class RssFormatTest extends AbstractTestCase
      */
     public function testBuildWithIgnoredPremieres(): void
     {
-        $format = new RssFormat($this->data, false, true, $this->config);
+        $format = new RssFormat(
+            $this->data,
+            false,
+            true,
+            false,
+            $this->config
+        );
         $format->build();
 
         $this->assertXmlStringEqualsXmlFile(
@@ -66,7 +78,13 @@ class RssFormatTest extends AbstractTestCase
      */
     public function testGetContentType(): void
     {
-        $format = new RssFormat($this->data, false, false, $this->config);
+        $format = new RssFormat(
+            $this->data,
+            false,
+            false,
+            false,
+            $this->config
+        );
         $format->build();
 
         $this->assertEquals('text/xml; charset=UTF-8', $format->getContentType());
@@ -77,7 +95,13 @@ class RssFormatTest extends AbstractTestCase
      */
     public function testGetLastModified(): void
     {
-        $format = new RssFormat($this->data, false, false, $this->config);
+        $format = new RssFormat(
+            $this->data,
+            false,
+            false,
+            false,
+            $this->config
+        );
         $format->build();
 
         $this->assertEquals('Wed, 18 Oct 2023 11:22:06 BST', $format->getLastModified());
