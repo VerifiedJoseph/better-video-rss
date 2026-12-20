@@ -14,7 +14,7 @@ services:
       - XDEBUG_MODE=coverage
 
   nginx:
-    image: nginx:stable-alpine3.23-slim
+    image: nginx:stable-alpine-slim
     ports:
       - 8080:8080
     volumes:
