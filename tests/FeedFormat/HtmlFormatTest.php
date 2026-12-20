@@ -81,6 +81,28 @@ class HtmlFormatTest extends AbstractTestCase
     }
 
     /**
+     * Test `build()` with live streams ignored
+     */
+    public function testBuildWithIgnoredStreams(): void
+    {
+        $format = new HtmlFormat(
+            $this->data,
+            false,
+            false,
+            true,
+            $this->config
+        );
+        $format->build();
+
+        $expected = (string) file_get_contents('tests/files/FeedFormats/expected-html-with-ignored-streams.html');
+
+        $this->assertStringEqualsStringIgnoringLineEndings(
+            $expected,
+            $format->get()
+        );
+    }
+
+    /**
      * Test `build()` with video iframes
      */
     public function testBuildWithIFrames(): void
