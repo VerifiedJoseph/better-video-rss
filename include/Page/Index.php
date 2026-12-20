@@ -31,6 +31,9 @@ class Index
     /** @var boolean $ignorePremieres Ignore upcoming video premieres */
     private bool $ignorePremieres = false;
 
+    /** @var boolean $ignoreStreams Ignore live streams */
+    protected bool $ignoreStreams = false;
+
     /** @var string $feedTitle YouTube channel or playlist title */
     private string $feedTitle = '';
 
@@ -93,7 +96,8 @@ class Index
                 $this->feedId,
                 $this->feedFormat,
                 $this->embedVideos,
-                $this->ignorePremieres
+                $this->ignorePremieres,
+                $this->ignoreStreams
             );
 
             $link = $this->createFeedLink($url);
@@ -166,6 +170,10 @@ class Index
 
         if (isset($inputs['ignore_premieres'])) {
             $this->ignorePremieres = filter_var($inputs['ignore_premieres'], FILTER_VALIDATE_BOOLEAN);
+        }
+
+        if (isset($inputs['ignore_streams'])) {
+            $this->ignoreStreams = filter_var($inputs['ignore_streams'], FILTER_VALIDATE_BOOLEAN);
         }
     }
 
