@@ -43,8 +43,7 @@ abstract class FeedFormat
         bool $ignorePremieres,
         bool $ignoreStreams,
         Config $config
-    )
-    {
+    ) {
         $this->config = $config;
         $this->data = $data;
         $this->embedVideos = $embedVideos;
@@ -230,7 +229,7 @@ HTML;
      */
     protected function filterVideos(): array
     {
-        return array_filter($this->data['videos'], function($video) {
+        return array_filter($this->data['videos'], function ($video) {
             if ($video['premiere'] === true && $this->ignorePremieres === true) {
                 return false;
             }
