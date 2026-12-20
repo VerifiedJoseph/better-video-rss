@@ -29,17 +29,21 @@ abstract class FeedFormat
     /** @var boolean $ignorePremieres Ignore upcoming video premieres */
     protected bool $ignorePremieres = false;
 
+    /** @var boolean $ignoreStreams Ignore upcoming live streams */
+    protected bool $ignoreStreams = false;
+
     /**
      * @param array<string, mixed> $data Cache/fetch data
      * @param boolean $embedVideos Embed YouTube videos in feed
      * @param Config $config Config class instance
      */
-    public function __construct(array $data, bool $embedVideos, bool $ignorePremieres, Config $config)
+    public function __construct(array $data, bool $embedVideos, bool $ignorePremieres, bool $ignoreStreams, Config $config)
     {
         $this->config = $config;
         $this->data = $data;
         $this->embedVideos = $embedVideos;
         $this->ignorePremieres = $ignorePremieres;
+        $this->ignoreStreams = $ignoreStreams;
     }
 
     /**
@@ -212,5 +216,24 @@ HTML;
             $datetimeFormat,
             $this->config->getTimezone()
         );
+    }
+
+    /**
+     * Filters videos returned by property `$data` to remove premieres and live streams if configured.
+     * @return array 
+     */
+    protected function filterVideos(): array
+    {
+        return array_filter($this->data['videos'], function($video) {
+            if ($video['premiere'] === true && $this->ignorePremieres === true) {
+                return false;
+            }
+
+            if ($video['stream'] === true && $this->ignoreStreams === true) {
+                return false;
+            }
+
+            return true;
+        });
     }
 }
