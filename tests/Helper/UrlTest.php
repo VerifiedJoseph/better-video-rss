@@ -19,7 +19,7 @@ class UrlTest extends TestCase
     }
 
     /**
-     * Test `GetFeed()`
+     * Test `getFeed()`
      */
     public function testGetFeed(): void
     {
@@ -30,7 +30,8 @@ class UrlTest extends TestCase
                 $item->id,
                 $item->format,
                 $item->embed,
-                $item->ignore_premieres
+                $item->ignore_premieres,
+                $item->ignore_streams
             ));
         }
     }

@@ -19,7 +19,7 @@
             "ignore_streams": false
         },
         {
-            "url": "https://example.com/feed.php?playlist_id=PLuhl9TnQPDCnWIhy_KSbtFwXVQnNvgfSh&format=json&dignore_stream=true",
+            "url": "https://example.com/feed.php?playlist_id=PLuhl9TnQPDCnWIhy_KSbtFwXVQnNvgfSh&format=json&ignore_stream=true",
             "type": "playlist",
             "id": "PLuhl9TnQPDCnWIhy_KSbtFwXVQnNvgfSh",
             "format": "json",
