@@ -41,7 +41,8 @@ class IndexTest extends TestCase
             'type' => 'channel',
             'format' => 'html',
             'embed_videos' => 'true',
-            'ignore_premieres' => 'false'
+            'ignore_premieres' => 'false',
+            'ignore_streams' => 'false'
         ];
 
         $index = new Index($inputs, self::$config, self::$api);
@@ -54,6 +55,7 @@ class IndexTest extends TestCase
 
         $this->assertTrue($reflection->getProperty('embedVideos')->getValue($index));
         $this->assertFalse($reflection->getProperty('ignorePremieres')->getValue($index));
+        $this->assertFalse($reflection->getProperty('ignoreStreams')->getValue($index));
     }
 
     /**

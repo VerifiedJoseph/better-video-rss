@@ -36,7 +36,8 @@ class FeedTest extends AbstractTestCase
             'channel_id' => 'UCMufUaGlcuAvsSdzQV08BEA',
             'format' => 'html',
             'embed_videos' => 'true',
-            'ignore_premieres' => 'false'
+            'ignore_premieres' => 'false',
+            'ignore_streams' => 'false'
         ];
 
         $feed = new Feed($inputs, self::$config, self::$request, self::$api);
@@ -59,6 +60,7 @@ class FeedTest extends AbstractTestCase
 
         $this->assertTrue($reflection->getProperty('embedVideos')->getValue($feed));
         $this->assertFalse($reflection->getProperty('ignorePremieres')->getValue($feed));
+        $this->assertFalse($reflection->getProperty('ignoreStreams')->getValue($feed));
     }
 
     /**
