@@ -220,7 +220,7 @@ HTML;
 
     /**
      * Filters videos returned by property `$data` to remove premieres and live streams if configured.
-     * @return array 
+     * @return array<int, mixed>
      */
     protected function filterVideos(): array
     {
