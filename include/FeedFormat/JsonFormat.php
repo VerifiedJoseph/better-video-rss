@@ -52,11 +52,7 @@ class JsonFormat extends FeedFormat
     protected function buildItems(): array
     {
         $items = array();
-        foreach ($this->data['videos'] as $video) {
-            if ($video['premiere'] === true && $this->ignorePremieres === true) {
-                continue;
-            }
-
+        foreach ($this->filterVideos() as $video) {
             $attachmentUrl = $video['thumbnail'];
             $datePublished = Convert::unixTime(
                 $video['published'],

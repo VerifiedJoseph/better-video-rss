@@ -48,11 +48,7 @@ class RssFormat extends FeedFormat
     {
         $items = '';
 
-        foreach ($this->data['videos'] as $video) {
-            if ($video['premiere'] === true && $this->ignorePremieres === true) {
-                continue;
-            }
-
+        foreach ($this->filterVideos() as $video) {
             $itemTitle = $this->xmlEncode(
                 $this->buildTitle($video)
             );
