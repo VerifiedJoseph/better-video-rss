@@ -37,7 +37,13 @@ class JsonFormatTest extends AbstractTestCase
      */
     public function testBuild(): void
     {
-        $format = new JsonFormat($this->data, false, false, $this->config);
+        $format = new JsonFormat(
+            $this->data,
+            false,
+            false,
+            false,
+            $this->config
+        );
         $format->build();
 
         $this->assertJsonStringEqualsJsonFile(
@@ -51,7 +57,13 @@ class JsonFormatTest extends AbstractTestCase
      */
     public function testBuildWithIgnoredPremieres(): void
     {
-        $format = new JsonFormat($this->data, false, true, $this->config);
+        $format = new JsonFormat(
+            $this->data,
+            false,
+            true,
+            false,
+            $this->config
+        );
         $format->build();
 
         $this->assertJsonStringEqualsJsonFile(
@@ -65,7 +77,13 @@ class JsonFormatTest extends AbstractTestCase
      */
     public function testBuildWithIFrames(): void
     {
-        $format = new JsonFormat($this->data, true, false, $this->config);
+        $format = new JsonFormat(
+            $this->data,
+            true,
+            false,
+            false,
+            $this->config
+        );
         $format->build();
 
         $this->assertJsonStringEqualsJsonFile(
@@ -79,7 +97,13 @@ class JsonFormatTest extends AbstractTestCase
      */
     public function testGetContentType(): void
     {
-        $format = new JsonFormat($this->data, false, false, $this->config);
+        $format = new JsonFormat(
+            $this->data,
+            false,
+            false,
+            false,
+            $this->config
+        );
         $format->build();
 
         $this->assertEquals('application/json', $format->getContentType());
@@ -90,7 +114,13 @@ class JsonFormatTest extends AbstractTestCase
      */
     public function testGetLastModified(): void
     {
-        $format = new JsonFormat($this->data, false, false, $this->config);
+        $format = new JsonFormat(
+            $this->data,
+            false,
+            false,
+            false,
+            $this->config
+        );
         $format->build();
 
         $this->assertEquals('Wed, 18 Oct 2023 11:22:06 BST', $format->getLastModified());

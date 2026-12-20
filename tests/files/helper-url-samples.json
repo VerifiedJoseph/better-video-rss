@@ -6,7 +6,8 @@
             "id": "UC4QobU6STFB0P71PMvOGN5A",
             "format": "html",
             "embed": false,
-            "ignore_premieres": false
+            "ignore_premieres": false,
+            "ignore_streams": false
         },
         {
             "url": "https://example.com/feed.php?channel_id=UC4QobU6STFB0P71PMvOGN5A&format=rss&embed_videos=true&ignore_premieres=true",
@@ -14,15 +15,17 @@
             "id": "UC4QobU6STFB0P71PMvOGN5A",
             "format": "rss",
             "embed": true,
-            "ignore_premieres": true
+            "ignore_premieres": true,
+            "ignore_streams": false
         },
         {
-            "url": "https://example.com/feed.php?playlist_id=PLuhl9TnQPDCnWIhy_KSbtFwXVQnNvgfSh&format=json&ignore_premieres=true",
+            "url": "https://example.com/feed.php?playlist_id=PLuhl9TnQPDCnWIhy_KSbtFwXVQnNvgfSh&format=json&ignore_streams=true",
             "type": "playlist",
             "id": "PLuhl9TnQPDCnWIhy_KSbtFwXVQnNvgfSh",
             "format": "json",
             "embed": false,
-            "ignore_premieres": true
+            "ignore_premieres": false,
+            "ignore_streams": true
         }
     ],
     "thumbnails": [

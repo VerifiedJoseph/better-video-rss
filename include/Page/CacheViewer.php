@@ -188,7 +188,7 @@ HTML;
 </tr>
 HTML;
 
-            if (isset($this->cacheId) && $this->cacheId === $data['id']) {
+            if ($this->cacheId !== '' && $this->cacheId === $data['id']) {
                 $tbody .= $this->displayFileDetails($data);
             }
         }

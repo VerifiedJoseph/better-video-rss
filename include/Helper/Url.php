@@ -112,6 +112,7 @@ class Url
      * @param string $format Feed format
      * @param boolean $embed Embed video status
      * @param boolean $ignorePremieres Ignore premieres status
+     * @param boolean $ignorePremieres Ignore live streams status
      * @return string
      */
     public static function getFeed(
@@ -120,7 +121,8 @@ class Url
         string $id,
         string $format,
         bool $embed = false,
-        bool $ignorePremieres = false
+        bool $ignorePremieres = false,
+        bool $ignoreStreams = false,
     ) {
         $url = $selfUrl . 'feed.php?' . $type . '_id=' . $id . '&format=' . $format;
 
@@ -130,6 +132,10 @@ class Url
 
         if ($ignorePremieres === true) {
             $url .= '&ignore_premieres=true';
+        }
+
+        if ($ignoreStreams === true) {
+            $url .= '&ignore_streams=true';
         }
 
         return $url;

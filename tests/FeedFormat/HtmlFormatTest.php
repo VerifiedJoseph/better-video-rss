@@ -41,7 +41,13 @@ class HtmlFormatTest extends AbstractTestCase
      */
     public function testBuild(): void
     {
-        $format = new HtmlFormat($this->data, false, false, $this->config);
+        $format = new HtmlFormat(
+            $this->data,
+            false,
+            false,
+            false,
+            $this->config
+        );
         $format->build();
 
         $expected = (string) file_get_contents('tests/files/FeedFormats/expected-html-feed.html');
@@ -57,10 +63,38 @@ class HtmlFormatTest extends AbstractTestCase
      */
     public function testBuildWithIgnoredPremieres(): void
     {
-        $format = new HtmlFormat($this->data, false, true, $this->config);
+        $format = new HtmlFormat(
+            $this->data,
+            false,
+            true,
+            false,
+            $this->config
+        );
         $format->build();
 
         $expected = (string) file_get_contents('tests/files/FeedFormats/expected-html-with-ignored-premieres.html');
+
+        $this->assertStringEqualsStringIgnoringLineEndings(
+            $expected,
+            $format->get()
+        );
+    }
+
+    /**
+     * Test `build()` with live streams ignored
+     */
+    public function testBuildWithIgnoredStreams(): void
+    {
+        $format = new HtmlFormat(
+            $this->data,
+            false,
+            false,
+            true,
+            $this->config
+        );
+        $format->build();
+
+        $expected = (string) file_get_contents('tests/files/FeedFormats/expected-html-with-ignored-streams.html');
 
         $this->assertStringEqualsStringIgnoringLineEndings(
             $expected,
@@ -73,7 +107,13 @@ class HtmlFormatTest extends AbstractTestCase
      */
     public function testBuildWithIFrames(): void
     {
-        $format = new HtmlFormat($this->data, true, false, $this->config);
+        $format = new HtmlFormat(
+            $this->data,
+            true,
+            false,
+            false,
+            $this->config
+        );
         $format->build();
 
         $expected = (string) file_get_contents('tests/files/FeedFormats/expected-html-feed-with-iframes.html');
@@ -89,7 +129,13 @@ class HtmlFormatTest extends AbstractTestCase
      */
     public function testGetContentType(): void
     {
-        $format = new HtmlFormat($this->data, false, false, $this->config);
+        $format = new HtmlFormat(
+            $this->data,
+            false,
+            false,
+            false,
+            $this->config
+        );
         $format->build();
 
         $this->assertEquals('text/html; charset=UTF-8', $format->getContentType());
@@ -100,7 +146,13 @@ class HtmlFormatTest extends AbstractTestCase
      */
     public function testGetLastModified(): void
     {
-        $format = new HtmlFormat($this->data, false, false, $this->config);
+        $format = new HtmlFormat(
+            $this->data,
+            false,
+            false,
+            false,
+            $this->config
+        );
         $format->build();
 
         $this->assertEquals('Wed, 18 Oct 2023 11:22:06 BST', $format->getLastModified());

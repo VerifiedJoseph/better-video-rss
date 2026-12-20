@@ -42,6 +42,9 @@ class Feed
     /** @var boolean $ignorePremieres Ignore upcoming video premieres */
     private bool $ignorePremieres = false;
 
+    /** @var boolean $ignoreStreams Ignore live streams */
+    protected bool $ignoreStreams = false;
+
     /**
      * @param array<string, mixed> $inputs Inputs parameters from `$_GET`
      * @param Config $config Config class instance
@@ -123,6 +126,7 @@ class Feed
             $this->feedData,
             $this->embedVideos,
             $this->ignorePremieres,
+            $this->ignoreStreams,
             $this->config
         );
 
@@ -181,6 +185,10 @@ class Feed
 
         if (isset($inputs['ignore_premieres'])) {
             $this->ignorePremieres = filter_var($inputs['ignore_premieres'], FILTER_VALIDATE_BOOLEAN);
+        }
+
+        if (isset($inputs['ignore_streams'])) {
+            $this->ignoreStreams = filter_var($inputs['ignore_streams'], FILTER_VALIDATE_BOOLEAN);
         }
 
         if (empty($this->feedId) === true) {
