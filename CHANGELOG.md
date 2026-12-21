@@ -2,6 +2,12 @@
 
 All notable changes to this project are documented in this file.
 
+## [1.10.0](https://github.com/VerifiedJoseph/better-video-rss/releases/tag/v1.10.0) - 2026-12-21
+
+- Added option for ignoring live streams ([`7770942`](https://github.com/VerifiedJoseph/better-video-rss/commit/77709425083be73e2a2f8b00eca355c8bf38c3f0))
+- Dockerfile: Updated alpine from 3.24.4 to 3.25.0 ([`b1433a9`](https://github.com/VerifiedJoseph/better-video-rss/commit/b1433a9f3ef9d0c25eea3f9341399c4df06bf8dd))
+- Dockerfile: Updated composer from 2.11.2 to 2.11.3 ([`4253864`](https://github.com/VerifiedJoseph/better-video-rss/commit/4253864ca0c1176a63b4b3a2c3971d781a4aa90c))
+
 ## [1.9.4](https://github.com/VerifiedJoseph/better-video-rss/releases/tag/v1.9.4) - 2026-03-02
 
 - Updated minimum php version from 8.2 to 8.3 ([#548](https://github.com/VerifiedJoseph/better-video-rss/pull/548), [`2f01e7d`](https://github.com/VerifiedJoseph/better-video-rss/commit/2f01e7deba175d68279ef9f7b08bc8c541a57893))
