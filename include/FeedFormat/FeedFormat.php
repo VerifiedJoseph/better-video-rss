@@ -44,11 +44,11 @@ abstract class FeedFormat
         bool $ignoreStreams,
         Config $config
     ) {
-        $this->config = $config;
         $this->data = $data;
         $this->embedVideos = $embedVideos;
         $this->ignorePremieres = $ignorePremieres;
         $this->ignoreStreams = $ignoreStreams;
+        $this->config = $config;
     }
 
     /**
@@ -199,7 +199,8 @@ HTML;
             $this->data['details']['id'],
             $format,
             $this->embedVideos,
-            $this->ignorePremieres
+            $this->ignorePremieres,
+            $this->ignoreStreams,
         );
     }
 
