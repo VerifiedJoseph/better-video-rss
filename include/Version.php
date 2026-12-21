@@ -7,7 +7,7 @@ namespace App;
 class Version
 {
     /** @var non-empty-string $version */
-    private static string $version = '1.10.0';
+    private static string $version = '1.10.1';
 
     /** @var int $cacheFormatVersion */
     private static int $cacheFormatVersion = 1;
