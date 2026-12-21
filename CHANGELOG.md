@@ -2,6 +2,11 @@
 
 All notable changes to this project are documented in this file.
 
+## [1.10.1](https://github.com/VerifiedJoseph/better-video-rss/releases/tag/v1.10.1) - 2026-12-21
+
+- Added missing parameter to constructor in FeedFormat\FeedFormat ([`693ce58`](https://github.com/VerifiedJoseph/better-video-rss/commit/693ce580c664f204bda2b336952225eb65032fc2))
+- Reworked Helper\Url::getFeed() to use http_build_query() ([`97854c4`](https://github.com/VerifiedJoseph/better-video-rss/commit/97854c4dc5f7df8770b8782ed02219122d92a1e1))
+
 ## [1.10.0](https://github.com/VerifiedJoseph/better-video-rss/releases/tag/v1.10.0) - 2026-12-21
 
 - Added option for ignoring live streams ([`7770942`](https://github.com/VerifiedJoseph/better-video-rss/commit/77709425083be73e2a2f8b00eca355c8bf38c3f0))
