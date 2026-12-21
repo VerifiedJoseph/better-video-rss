@@ -124,21 +124,26 @@ class Url
         bool $ignorePremieres = false,
         bool $ignoreStreams = false,
     ) {
-        $url = $selfUrl . 'feed.php?' . $type . '_id=' . $id . '&format=' . $format;
+        $typeParam = $type . '_id';
+
+        $data = [
+           $typeParam => $id,
+           'format' => $format,
+        ];
 
         if ($embed === true) {
-            $url .= '&embed_videos=true';
+           $data['embed_videos'] = 'true';
         }
 
         if ($ignorePremieres === true) {
-            $url .= '&ignore_premieres=true';
+            $data['ignore_premieres'] = 'true';
         }
 
         if ($ignoreStreams === true) {
-            $url .= '&ignore_streams=true';
+            $data['ignore_streams'] = 'true';
         }
 
-        return $url;
+        return $selfUrl . 'feed.php?' . http_build_query($data);
     }
 
     /**
