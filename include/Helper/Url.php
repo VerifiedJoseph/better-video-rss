@@ -132,7 +132,7 @@ class Url
         ];
 
         if ($embed === true) {
-           $data['embed_videos'] = 'true';
+            $data['embed_videos'] = 'true';
         }
 
         if ($ignorePremieres === true) {
